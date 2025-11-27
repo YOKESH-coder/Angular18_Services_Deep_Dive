@@ -12,9 +12,9 @@ import { TasksServiceToken } from '../../app.module';
 export class TasksListComponent {
   private tasksService = inject(TasksServiceToken);
   public taskStatusOptions = inject(TASK_STATUS_OPTIONS);
-  selectedFilter = signal<string>('all');
-  tasks = computed(() => {
-    switch (this.selectedFilter()) {
+  selectedFilter: string = 'all';
+  get tasks() {
+    switch (this.selectedFilter) {
       case 'open':
         return this.tasksService
           .getTasks()
@@ -30,9 +30,9 @@ export class TasksListComponent {
       default:
         return this.tasksService.getTasks();
     }
-  });
+  }
 
   onChangeTasksFilter(filter: string) {
-    this.selectedFilter.set(filter);
+    this.selectedFilter = filter;
   }
 }

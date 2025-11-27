@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, Input, input } from '@angular/core';
 
 import { Task, TASK_STATUS_OPTIONS, TaskStatus } from '../../task.model';
 import { TasksServiceToken } from '../../../app.module';
@@ -11,9 +11,9 @@ import { TasksServiceToken } from '../../../app.module';
 export class TaskItemComponent {
   private tasksService = inject(TasksServiceToken);
   taskStatusOptions = inject(TASK_STATUS_OPTIONS);
-  task = input.required<Task>();
-  taskStatus = computed(() => {
-    switch (this.task().status) {
+  @Input({ required: true }) task!: Task;
+  get taskStatus() {
+    switch (this.task.status) {
       case 'OPEN':
         return 'Open';
       case 'IN_PROGRESS':
@@ -23,7 +23,7 @@ export class TaskItemComponent {
       default:
         return 'Open';
     }
-  });
+  }
 
   onChangeTaskStatus(taskId: string, status: string) {
     let newStatus: TaskStatus = 'OPEN';
